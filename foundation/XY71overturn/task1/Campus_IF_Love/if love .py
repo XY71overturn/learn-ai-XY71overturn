@@ -125,6 +125,11 @@ class Game:
                 print(f"F. {gifts[5]}")
                 print(f"G. {gifts[6]}")
                 gift_choice = input("请选择礼物：")
+
+                if gift_choice not in choices_gift:
+                    print("输入无效！请重新选择：")
+                    continue
+                
                 Character.give_gift(self.current_target, choices_gift[gift_choice])
                 
 

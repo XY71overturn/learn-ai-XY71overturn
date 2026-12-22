@@ -49,7 +49,7 @@ class Pokemon:
         print(f"{self.name} uses {skill.name}")
         if  skill.can_be_dodged(self) and opponent.dodge_action(self):
             print(f"{opponent.name} dodged the attack!")
-            if opponent.type=="Flash" and allow_counter:
+            if opponent.type=="Flash" and allow_counter and random.random() < 0.1:
                 print(f"{opponent.name} counterattacks!")
                 opponent.use_skill(random.choice(opponent.skills),self,allow_counter=False)
             if skill.name=="Flame Charge":
@@ -225,9 +225,9 @@ class FlashPokemon(Pokemon):
         effectiveness = 1.0
         opponent_type = opponent.type
 
-        if opponent_type == "Glass":
+        if opponent_type == "Water":
             effectiveness = 2.0
-        elif opponent_type == "Water":
+        elif opponent_type == "Glass":
             effectiveness = 0.5
         return effectiveness
 

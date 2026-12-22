@@ -167,6 +167,7 @@ def main_battle_loop(
             display_status("长门",nagato_hp,115)
             display_status("娜比娅", nabiya_hp, 105)
             print("长门回合")
+            nagato_base_damage = 0
             Action = choose_nagato_action(nagato_hp,nabiya_hp)
             if Action == "attack" :
                 print("炮击！")
@@ -186,6 +187,7 @@ def main_battle_loop(
                     nagato_base_damage = 0
             nabiya_hp = apply_damage(nabiya_hp,nagato_base_damage,nabiya_defense_bonus)
             nabiya_defense_bonus = 0
+           
             if is_battle_over(nagato_hp, nabiya_hp) == True :
                 break
             print("娜比娅回合")
